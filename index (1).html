@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0c36">
+<title>عالم خديجة السحري ✨</title>
+<meta name="claude:search" content="An Arabic interactive birthday website styled as a magical storybook world, with gift boxes, a wish book, a wheel, a star map, a garden and a cake.">
+<meta name="description" content="عالم سحري صُنع للاحتفال بيوم ميلاد خديجة">
+<meta property="og:title" content="عالم خديجة السحري ✨">
+<meta property="og:description" content="Khadija's Magical World">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes@5/400.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/sections.css">
+</head>
+<body class="locked">
+
+<div id="loader" role="status">
+  <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M10 70 18 22l24 22L60 10l18 34 24-22 8 48z"/><path d="M14 82h92"/></svg>
+  <p>نجهّز عالمك...</p>
+</div>
+
+<canvas id="sky-bg" aria-hidden="true"></canvas>
+
+<section id="intro" aria-label="المقدمة">
+  <div class="moon" aria-hidden="true"></div>
+  <div class="intro-body">
+    <p class="line l1">في يوم من الأيام، وُلدت حكاية جميلة...</p>
+    <h1 class="line l2">واليوم نحتفل بيوم ميلاد خديجة ❤️</h1>
+    <p class="line l3 script" dir="ltr">Khadija's Magical World</p>
+    <button class="btn gold line l4" id="enter">افتحي عالمك السحري ✨</button>
+  </div>
+  <button class="link-btn" id="skip">تخطي المقدمة</button>
+</section>
+
+<header id="topbar">
+  <button class="icon-btn" data-go="home" aria-label="العودة للصفحة الرئيسية">🏠</button>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>استكشاف المفاجآت</span><b id="pct">0%</b></div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="نسبة الاستكشاف" id="progress"><i></i></div>
+  </div>
+  <button class="icon-btn" id="menu-btn" aria-label="الإعدادات" aria-expanded="false">⚙️</button>
+  <div id="menu" class="glass" hidden>
+    <button id="t-motion">✨ المؤثرات المتحركة: تعمل</button>
+    <button id="t-sfx">🔔 أصوات الهدايا: تعمل</button>
+    <button id="share">🔗 مشاركة رابط الموقع</button>
+    <button id="replay">🎬 مشاهدة المقدمة</button>
+    <button id="reset">🔄 إعادة التجربة من البداية</button>
+  </div>
+</header>
+
+<main id="app">
+
+<section class="view" id="v-home">
+  <header class="hero">
+    <p class="script" dir="ltr">Happy Birthday, Khadija</p>
+    <h2>أهلاً بكِ في عالمك</h2>
+  </header>
+  <article class="letter" aria-labelledby="letter-h">
+    <h3 id="letter-h">رسالة لكِ 💌</h3>
+    <button class="btn gold" id="open-letter">افتحي الرسالة</button>
+    <div id="letter-text" class="letter-text" aria-live="off" hidden></div>
+    <button class="link-btn dark" id="letter-all" hidden>أظهري الرسالة كاملة</button>
+  </article>
+  <div class="counters glass" aria-label="عداد الأمنيات">
+    <div><b id="c-gifts">0/7</b><span>هدايا مفتوحة</span></div>
+    <div><b id="c-stars">0</b><span>نجوم مكتشفة</span></div>
+    <div><b id="c-wishes">0</b><span>أمنيات ظهرت</span></div>
+    <div><b id="c-pct">0%</b><span>من العالم استكشفتِ</span></div>
+  </div>
+  <h3 class="center">إلى أين تذهبين؟</h3>
+  <div id="map" class="map"></div>
+  <div class="final-slot">
+    <button class="btn gold huge" id="final-btn" hidden>وصلتِ إلى المفاجأة الأخيرة؟ ✨</button>
+    <p id="final-hint">أكملي كل الأبواب وستظهر مفاجأة أخيرة.</p>
+  </div>
+</section>
+
+<section class="view" id="v-gifts">
+  <header class="head"><h2>عالم الهدايا السبعة 🎁</h2><p>المسي صندوقاً لتفتحيه. السابع لا يُفتح إلا بعد الستة.</p></header>
+  <div id="gift-grid" class="gift-grid"></div>
+</section>
+
+<section class="view" id="v-book">
+  <header class="head"><h2>كتاب الأمنيات 📖</h2><p>اسحبي الصفحة أو استخدمي الزرين.</p></header>
+  <div class="book"><div id="pages" class="pages" aria-live="polite"></div></div>
+  <div class="row">
+    <button class="btn ghost" id="prev">السابقة</button>
+    <span id="page-no"></span>
+    <button class="btn ghost" id="next">التالية</button>
+  </div>
+</section>
+
+<section class="view" id="v-wheel">
+  <header class="head"><h2>عجلة الأمنيات 🎡</h2><p>أديريها ودعي الحظ يختار لكِ أمنية.</p></header>
+  <div class="wheel-wrap"><span class="pointer" aria-hidden="true"></span><canvas id="wheel" width="640" height="640" aria-label="عجلة الأمنيات" role="img"></canvas></div>
+  <div class="center"><button class="btn gold" id="spin">Spin ✨ أديري العجلة</button></div>
+  <div id="wheel-result" class="result glass" aria-live="polite" hidden></div>
+</section>
+
+<section class="view" id="v-future">
+  <header class="head"><h2>رسالة من خديجة في المستقبل 💫</h2><p>رسائل خيالية، ليست تنبؤاً — مجرد ما نتمنى أن تقوله لكِ يوماً.</p></header>
+  <div id="future-list" class="future-list"></div>
+</section>
+
+<section class="view" id="v-bottle">
+  <header class="head"><h2>رسالة داخل زجاجة 🧴</h2><p>وصلت مع الموج. المسي الزجاجة.</p></header>
+  <div class="sea">
+    <div class="sea-moon" aria-hidden="true"></div>
+    <div class="wave w1" aria-hidden="true"></div>
+    <button id="bottle" aria-label="افتحي الزجاجة">
+      <svg viewBox="0 0 240 120" aria-hidden="true">
+        <path class="glass-body" d="M14 35Q14 22 30 22h115c20 0 24 20 45 22h28v32h-28c-21 2-25 22-45 22H30q-16 0-16-13z"/>
+        <g class="scroll"><rect x="48" y="42" width="92" height="36" rx="6"/><path d="M92 42v36" class="tie"/></g>
+        <path class="shine" d="M30 35h100"/>
+        <rect class="cork" x="216" y="46" width="18" height="28" rx="4"/>
+      </svg>
+    </button>
+    <div class="wave w2" aria-hidden="true"></div>
+  </div>
+  <div id="bottle-note" class="paper" hidden></div>
+</section>
+
+<section class="view" id="v-sky">
+  <header class="head"><h2>خريطة النجوم 🌌</h2><p>كل نجمة تخبئ شيئاً. اكتشفي <b id="sky-need">6</b> على الأقل.</p></header>
+  <div id="star-map" class="star-map"></div>
+  <div id="star-msg" class="result glass" aria-live="polite">اختاري نجمة...</div>
+</section>
+
+<section class="view" id="v-garden">
+  <header class="head"><h2>حديقة الأمنيات 🌷</h2><p>كل أمنية تزرعينها تغيّر الحديقة. ازرعي 3 على الأقل.</p></header>
+  <div id="garden" class="garden" data-stage="0">
+    <div class="sun" aria-hidden="true"></div>
+    <div id="critters" aria-hidden="true"></div>
+    <div id="flowers"></div>
+  </div>
+  <p id="wish-bubble" class="result glass" aria-live="polite">الأرض جاهزة لأول أمنية.</p>
+  <div class="center"><button class="btn gold" id="plant">ازرعي أمنية 🌱</button></div>
+</section>
+
+<section class="view" id="v-gallery">
+  <header class="head"><h2>ألبوم الذكريات 📸</h2><p>صفحات تنتظر صورك. المسي صورة لتكبيرها.</p></header>
+  <div id="album" class="album"></div>
+</section>
+
+<section class="view" id="v-cake">
+  <header class="head"><h2>كعكة عيد ميلادك 🎂</h2><p>خدي لحظة، أغمضي عينيك، وتمني أمنية جميلة... ❤️</p></header>
+  <div class="cake-stage"></div>
+  <p class="center" id="cake-msg" aria-live="polite">المسي الشموع لتطفئيها واحدة واحدة.</p>
+  <h3 id="hbd" class="script hbd" dir="ltr" hidden>Happy Birthday Khadija</h3>
+  <div class="center"><button class="btn ghost" id="relight" hidden>أشعلي الشموع من جديد</button></div>
+</section>
+
+</main>
+
+<nav id="dock" aria-label="أقسام الموقع"></nav>
+
+<div id="player" class="glass">
+  <button id="play" class="icon-btn" aria-label="تشغيل الموسيقى">🎵</button>
+  <div id="player-more" hidden>
+    <button id="mute" class="icon-btn" aria-label="كتم الصوت">🔊</button>
+    <input id="volume" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="مستوى الصوت">
+  </div>
+</div>
+
+<div id="modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="card">
+    <div class="card-icon" id="modal-icon"></div>
+    <h3 id="modal-title"></h3>
+    <p id="modal-text"></p>
+    <div class="row"><button class="btn gold" id="modal-ok">إغلاق</button><button class="btn ghost" id="modal-cancel" hidden>تراجع</button></div>
+  </div>
+</div>
+
+<div id="lightbox" class="overlay" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة">
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <div class="row"><button class="btn ghost" id="lb-prev">السابقة</button><button class="btn gold" id="lb-close">إغلاق</button><button class="btn ghost" id="lb-next">التالية</button></div>
+</div>
+
+<div id="finale" hidden role="dialog" aria-modal="true" aria-label="المفاجأة النهائية">
+  <div id="balloons" aria-hidden="true"></div>
+  <div class="finale-scroll">
+    <div class="cake-stage mini" aria-hidden="true"></div>
+    <h2 class="mega" dir="ltr">HAPPY BIRTHDAY<br>KHADIJA ❤️</h2>
+    <p id="final-text"></p>
+    <button class="btn gold" id="finale-close">العودة إلى عالمك</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<noscript><p style="position:fixed;inset:0;z-index:999;background:#1a0c36;color:#fff;padding:2rem">هذا العالم يحتاج تفعيل JavaScript.</p></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sections.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
